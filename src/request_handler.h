@@ -389,7 +389,7 @@ public:
     void operator () (http::request<Body, http::basic_fields<Allocator>>&& req, Send&& send) {
         LogRequest(req);
         auto start_time = std::chrono::steady_clock::now();
-        auto logging_send = [&](auto&& resp)  {
+        auto logging_send = [send, start_time, this](auto&& resp)  {
             LogResponse(resp, start_time);
             send(resp);
             };

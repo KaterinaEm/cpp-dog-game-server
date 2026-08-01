@@ -418,7 +418,7 @@ namespace json_loader {
 
    std::string GetListPlayer(const std::unordered_map<model::Dog::Id, model::DogPtr, model::DogIdHasher>& list_players) {
        json::object list_player;
-       if (!list_player.empty()) {
+       if (!list_players.empty()) {
            for (auto it = list_players.begin(); it != list_players.end(); ++it) {
                json::object player;
                player[std::string(StrokeLiterals::NAME)] = it->second->GetNameDog();
